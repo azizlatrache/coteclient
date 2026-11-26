@@ -1,0 +1,26 @@
+<section class="container py-4">
+  <!-- Bonus : nombre d'organisateurs dans le titre -->
+  <h2 class="fw-bold mb-4">Organisateurs ({{ organizers.length }})</h2>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @for (organizer of organizers; track organizer.id) {
+      <div class="col">
+        <div class="card h-100 text-center border-0 shadow-sm organizer-card">
+          <div class="card-body">
+            <!-- Property binding sur [src] et [alt] -->
+            <img [src]="organizer.picture" [alt]="organizer.name"
+                 class="rounded-circle mb-3 organizer-img">
+            <h5 class="card-title mb-1">{{ organizer.name }}</h5>
+            <p class="text-muted small mb-2">{{ organizer.university }}</p>
+            <!-- Bonus : email cliquable, property binding sur [href] -->
+            <a [href]="'mailto:' + organizer.email" class="small text-decoration-none">
+              {{ organizer.email }}
+            </a>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="text-muted">Aucun organisateur.</p>
+    }
+  </div>
+</section>

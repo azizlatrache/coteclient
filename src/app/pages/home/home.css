@@ -1,0 +1,5 @@
+.hero { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #7c3aed 100%); }
+.search-box { max-width: 520px; }
+.conf-card { border-radius: 1rem; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.conf-card:hover { transform: translateY(-5px); box-shadow: 0 1rem 2rem rgba(0,0,0,.12) !important; }
+.card-img-top { height: 180px; object-fit: cover; background: #e9ecef; }

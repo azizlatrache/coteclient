@@ -1,0 +1,3 @@
+.organizer-card { border-radius: 1rem; transition: transform .2s ease; }
+.organizer-card:hover { transform: translateY(-4px); }
+.organizer-img { width: 110px; height: 110px; object-fit: cover; border: 4px solid #e9ecef; }
