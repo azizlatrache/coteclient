@@ -1,0 +1,8 @@
+.details-card { overflow: hidden; border: 1px solid #e1e9ed; border-radius: 1rem; background: #fff; box-shadow: 0 12px 34px rgba(20, 45, 62, .08); }
+.details-image { display: block; width: 100%; max-height: 380px; object-fit: cover; background: #eef3f4; }
+.details-content { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 2rem 0 0; }
+.details-grid div { padding: 1rem; border-radius: .7rem; background: #f4f8f9; }
+.details-grid dt { margin-bottom: .35rem; color: #71828a; font-size: .8rem; }
+.details-grid dd { margin: 0; color: #172a3e; font-weight: 700; }
+.organizer-list { padding-left: 1.2rem; color: #41545f; }

@@ -8,9 +8,9 @@
       <div class="col-6 col-md-4">
         <h6 class="text-uppercase">Liens</h6>
         <ul class="list-unstyled small">
-          <li><a href="#" class="footer-link">Accueil</a></li>
-          <li><a href="#" class="footer-link">Conférences</a></li>
-          <li><a href="#" class="footer-link">Organisateurs</a></li>
+          <li><a class="footer-link" [routerLink]="['/list-conference']" fragment="accueil">Accueil</a></li>
+          <li><a class="footer-link" [routerLink]="['/list-conference']" fragment="conferences">Conférences</a></li>
+          <li><a class="footer-link" [routerLink]="['/list-conference']" fragment="organisateurs">Organisateurs</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4">

@@ -1,0 +1,36 @@
+<main class="container py-5">
+  <a class="btn btn-outline-secondary mb-4" [routerLink]="['/list-conference']">
+    ← Retour aux conférences
+  </a>
+
+  @if (conference; as item) {
+    <article class="details-card">
+      <img class="details-image" [src]="item.picture" [alt]="item.title">
+      <div class="details-content">
+        <p class="text-uppercase small fw-bold text-success mb-2">Conférence</p>
+        <h1 class="h2 fw-bold">{{ item.title }}</h1>
+        <p class="text-secondary">{{ item.description }}</p>
+
+        <dl class="details-grid">
+          <div><dt>Date</dt><dd>{{ item.date }}</dd></div>
+          <div><dt>Adresse</dt><dd>{{ item.address }}</dd></div>
+          <div><dt>Places disponibles</dt><dd>{{ item.nbr_Max - item.nbr_Participation }}</dd></div>
+          <div><dt>Participants inscrits</dt><dd>{{ item.nbr_Participation }} / {{ item.nbr_Max }}</dd></div>
+        </dl>
+
+        <h2 class="h5 fw-bold mt-4">Organisateurs</h2>
+        <ul class="organizer-list">
+          @for (organizer of item.organizers; track organizer.id) {
+            <li>{{ organizer.name }} · {{ organizer.university }}</li>
+          } @empty {
+            <li class="text-secondary">Aucun organisateur renseigné.</li>
+          }
+        </ul>
+      </div>
+    </article>
+  } @else {
+    <div class="alert alert-warning" role="alert">
+      Cette conférence n’existe pas ou n’est plus disponible.
+    </div>
+  }
+</main>

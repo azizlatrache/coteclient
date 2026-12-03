@@ -1,72 +1,86 @@
-<section class="hero text-white text-center py-5 mb-4">
-  <div class="container">
-    <h1 class="display-6 fw-bold">Conférences à venir</h1>
-    <p class="opacity-75 mb-4">Découvrez les conférences et leurs organisateurs</p>
-    <form class="mx-auto search-box">
-      <!--2 way data Binding-->
-      <input type="text" name="title" class="form-control form-control-lg"
-             placeholder="Rechercher par titre..." [(ngModel)]="searchTitle">
-    </form>
-  </div>
-</section>
-
-<section class="container">
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    <!--boucle For-->
-    @for (conference of filteredConferences; track conference.id) {
-      <div class="col">
-        <div class="card h-100 border-0 shadow-sm conf-card">
-          <div class="position-relative">
-            <!-- Property Binding -->
-            <img [src]="conference.picture" [alt]="conference.title" class="card-img-top">
-            <span class="badge position-absolute top-0 end-0 m-2"
-                  [class.bg-success]="conference.nbr_Max - conference.nbr_Participation > 0"
-                  [class.bg-danger]="conference.nbr_Max - conference.nbr_Participation <= 0">
-              {{ conference.nbr_Max - conference.nbr_Participation > 0
-                 ? (conference.nbr_Max - conference.nbr_Participation) + ' places'
-                 : 'Complet' }}
-            </span>
-          </div>
-
-          <div class="card-body">
-            <h5 class="card-title fw-semibold">{{ conference.title | uppercase }}</h5>
-            <p class="card-text text-muted small">{{ conference.description }}</p>
-            <ul class="list-unstyled small mb-3">
-              <li><strong>Date :</strong> {{ conference.date }}</li>
-              <li><strong>Adresse :</strong> {{ conference.address }}</li>
-              <li><strong>Places disponibles :</strong> {{ conference.nbr_Max - conference.nbr_Participation }}</li>
-            </ul>
-
-            <!-- @for imbriqué : organisateurs de la conférence -->
-            <div class="small">
-              <span class="fw-semibold">Organisée par :</span>
-              @for (organizer of conference.organizers; track organizer.id) {
-                <span class="badge rounded-pill text-bg-light border ms-1">{{ organizer.name }}</span>
-              } @empty {
-                <span class="fst-italic text-muted ms-1">Aucun organisateur</span>
-              }
-            </div>
-          </div>
-
-          <div class="card-footer bg-white border-0 pb-3">
-            <!--3-Event Binding: (event)=action()-->
-            <button class="btn btn-success w-100"
-                    [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
-                    (click)="participate(conference)">
-              Participer
-            </button>
-            <button class="btn btn-secondary w-100" disabled
-                    [hidden]="conference.nbr_Max - conference.nbr_Participation > 0">
-              Complet
-            </button>
-          </div>
-        </div>
+<main>
+  <section id="accueil" class="conference-hero py-5">
+    <div class="container">
+      <div class="hero-copy">
+        <p class="eyebrow mb-2">ConfHub · ESPRIT</p>
+        <h1 class="display-5 fw-bold mb-3">Les conférences à venir</h1>
+        <p class="lead mb-0">Trouvez votre prochain rendez-vous tech et réservez votre place.</p>
       </div>
-    } @empty {
-      <div class="col-12"><div class="alert alert-info">Aucune conférence ne correspond à « {{ searchTitle }} ».</div></div>
-    }
-  </div>
-</section>
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+    </div>
+  </section>
 
-<!-- Composant OrganizerList appelé avec son selector -->
-<app-organizer-list />
+  <section id="conferences" class="container conference-section py-5">
+    <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <p class="eyebrow mb-2">PROGRAMME</p>
+        <h2 class="h3 fw-bold mb-1">Toutes les conférences</h2>
+        <p class="text-secondary mb-0">{{ filteredConferences.length }} événement(s) au programme</p>
+      </div>
+      <label class="search-field">
+        <span class="visually-hidden">Rechercher une conférence par titre</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" name="title" class="form-control" placeholder="Rechercher par titre..."
+               [(ngModel)]="searchTitle">
+      </label>
+    </div>
+
+    <div class="table-shell">
+      <div class="table-responsive">
+        <table class="table conference-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col" class="number-column">#</th>
+              <th scope="col">Conférence</th>
+              <th scope="col">Date</th>
+              <th scope="col">Adresse</th>
+              <th scope="col">Places disponibles</th>
+              <th scope="col" class="action-column">Participation</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (conference of filteredConferences; track conference.id) {
+              <tr>
+                <td class="number-column text-secondary">{{ conference.id }}</td>
+                <td>
+                  <a class="conference-name text-decoration-none"
+                     [routerLink]="['/conference', conference.id]">{{ conference.title }}</a>
+                  <div class="conference-description">{{ conference.description }}</div>
+                  <a class="details-link" [routerLink]="['/conference', conference.id]">Voir les détails</a>
+                </td>
+                <td class="date-cell">{{ conference.date }}</td>
+                <td>{{ conference.address }}</td>
+                <td>
+                  <span class="places-badge"
+                        [class.places-low]="conference.nbr_Max - conference.nbr_Participation <= 5 && conference.nbr_Max - conference.nbr_Participation > 0"
+                        [class.places-full]="conference.nbr_Max - conference.nbr_Participation <= 0">
+                    {{ conference.nbr_Max - conference.nbr_Participation }}
+                    {{ conference.nbr_Max - conference.nbr_Participation === 1 ? 'place' : 'places' }}
+                  </span>
+                </td>
+                <td class="action-column">
+                  <button type="button" class="btn participate-btn"
+                          [disabled]="conference.nbr_Participation >= conference.nbr_Max"
+                          (click)="participate(conference)">
+                    {{ conference.nbr_Participation >= conference.nbr_Max ? 'Complet' : 'Participer' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-state">
+                  Aucune conférence ne correspond à « {{ searchTitle }} ».
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="organisateurs" class="organizers-section py-4">
+    <app-organizer-list />
+  </section>
+</main>

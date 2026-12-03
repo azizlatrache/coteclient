@@ -1,0 +1,5 @@
+.site-navbar { background: #101b2d; }
+.brand-accent { color: #57c9b5; }
+.site-navbar .nav-link { color: #d7e1e5; font-weight: 550; }
+.site-navbar .nav-link:hover, .site-navbar .nav-link:focus { color: #63d0bd; }
+.site-navbar .navbar-toggler { border-color: rgba(255,255,255,.25); }
